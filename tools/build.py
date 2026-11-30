@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 SITE = {
     "wip": False,                # bandeau « version de travail » + noindex ; passer à False à la publication
     "base_url": "https://www.lightonbike.com/",
-    "google_site_verification": "",   # valeur « content » de la balise Search Console (méthode « Balise HTML »)
+    "google_site_verification": "37oQssMbwyihMrVjsBHXIvB1MWeMnMnJhG9GNgl3xec",   # valeur « content » de la balise Search Console (méthode « Balise HTML »)
     "registration_url": "",      # lien d'inscription (à venir) ; vide = aucun lien externe, boutons vers infos.html#inscriptions
     "registration_opens": "mardi 8 décembre 2026 - 20h",
     "places": "400 places par format",
