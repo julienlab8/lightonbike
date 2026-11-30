@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 SITE = {
     "wip": False,                # bandeau « version de travail » + noindex ; passer à False à la publication
     "base_url": "https://www.lightonbike.com/",
+    "google_site_verification": "",   # valeur « content » de la balise Search Console (méthode « Balise HTML »)
     "registration_url": "",      # lien d'inscription (à venir) ; vide = aucun lien externe, boutons vers infos.html#inscriptions
     "registration_opens": "mardi 8 décembre 2026 - 20h",
     "places": "400 places par format",
@@ -175,7 +176,7 @@ def head(p):
     return """<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8" />
+%(gsv)s<meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>%(title)s</title>
 %(robots)s%(seo)s<meta property="og:type" content="website" />
@@ -194,6 +195,7 @@ def head(p):
 <link rel="stylesheet" href="assets/css/bike.css?v=%(v)s" />
 %(extra)s</head>
 """ % {"title": p["title"], "desc": p["desc"], "seo": seo, "robots": robots, "v": SITE["v"], "extra": extra,
+       "gsv": ('<meta name="google-site-verification" content="%s" />\n' % html.escape(SITE["google_site_verification"])) if SITE["google_site_verification"] and p["file"] == "index.html" else "",
        "ogimg": ('<meta property="og:image" content="%sassets/img/partage.jpg" />\n<meta property="og:image:width" content="1200" />\n<meta property="og:image:height" content="630" />\n' % base) if base else ""}
 
 def header(p):
