@@ -1,7 +1,7 @@
 # LIGHT ON BIKE Pierre-Percée - informations en attente
 
 Liste tenue à jour à chaque échange. Sur le site, ces points portent la mention « À confirmer » ou « À venir ».
-Dernière mise à jour : 17/11/2026.
+Dernière mise à jour : 30/11/2026.
 
 ## À redemander (annoncé « à venir » ou « plus tard »)
 
@@ -44,4 +44,4 @@ Dossier Drive « PP 2022 - Photos Manu », séquence vélo uniquement (n° Pierr
 
 - [x] `wip: False` dans `tools/build.py` (fait le 14/11/2026)
 - [x] Site en ligne sur https://www.lightonbike.com (déploiement Git Hostinger, vérifié le 15/11/2026). Après chaque push : cliquer sur « Déployer » dans hPanel > Avancé > Git, ou brancher le webhook.
-- [ ] Déclarer www.lightonbike.com et le sitemap dans Google Search Console
+- [x] Google Search Console : propriété https://www.lightonbike.com/ validée par balise HTML et sitemap envoyé (30/11/2026)
