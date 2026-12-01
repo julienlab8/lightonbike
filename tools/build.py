@@ -25,7 +25,7 @@ SITE = {
     "base_url": "https://www.lightonbike.com/",
     "google_site_verification": "37oQssMbwyihMrVjsBHXIvB1MWeMnMnJhG9GNgl3xec",   # valeur « content » de la balise Search Console (méthode « Balise HTML »)
     "registration_url": "",      # lien d'inscription (à venir) ; vide = aucun lien externe, boutons vers infos.html#inscriptions
-    "registration_opens": "mardi 8 décembre 2026 - 20h",
+    "registration_opens": "mardi 15 décembre 2026 - 20h",
     "places": "400 places par format",
     "date": "Dimanche 5 septembre 2027",
     "date_short": "5 septembre 2027",

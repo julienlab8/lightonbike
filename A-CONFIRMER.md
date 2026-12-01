@@ -1,11 +1,11 @@
 # LIGHT ON BIKE Pierre-Percée - informations en attente
 
 Liste tenue à jour à chaque échange. Sur le site, ces points portent la mention « À confirmer » ou « À venir ».
-Dernière mise à jour : 30/11/2026.
+Dernière mise à jour : 01/12/2026.
 
 ## À redemander (annoncé « à venir » ou « plus tard »)
 
-- [ ] **Lien d'inscription** (ouverture le mardi 8 décembre 2026 - 20h) -> `registration_url` dans `tools/build.py`
+- [ ] **Lien d'inscription** (ouverture le mardi 15 décembre 2026 - 20h) -> `registration_url` dans `tools/build.py`
 - [ ] **Conditions de participation** : âge minimum, licence, justificatif médical
 - [ ] **Ravitaillements** : nombre, emplacements (km), contenu, ravitaillement d'arrivée
 - [ ] **Réseaux sociaux** de LIGHT ON BIKE (Instagram, Facebook...) : aucun lien affiché pour l'instant
@@ -24,7 +24,7 @@ Dernière mise à jour : 30/11/2026.
 
 ## Confirmé
 
-- Ouverture des inscriptions : mardi 8 décembre 2026 à 20h.
+- Ouverture des inscriptions : mardi 15 décembre 2026 à 20h.
 - Appellations 80 KM et 145 KM conservées (tracés : 80,5 km et 147,9 km, distance exacte affichée sur les pages parcours).
 - Photos du triathlon de Pierre-Percée 2022 (séquence vélo) validées.
 - Tarifs : 39 € (80 KM), 49 € (145 KM).
