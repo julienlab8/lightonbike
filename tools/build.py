@@ -35,8 +35,10 @@ SITE = {
     "status": "Cyclosportive chronométrée",
     "price_80": "39&nbsp;€", "price_145": "49&nbsp;€",
     "email": "hello@lightontri.com",
+    "instagram": "https://www.instagram.com/lighton_bike/", "instagram_handle": "@lighton_bike",
+    "facebook": "https://www.facebook.com/profile.php?id=61596804343032",
     "phone": "03 74 47 56 52", "phone_href": "+33374475652",
-    "v": "20261117a",            # à changer après chaque modification CSS/JS
+    "v": "20261204a",            # à changer après chaque modification CSS/JS
 }
 START = {"80": "9h", "145": "8h"}          # horaires de départ confirmés
 # Étoiles : les textes sont écrits avec « 80 KM* », « 145 KM** » et « Pierre-Percée** » ;
@@ -87,6 +89,8 @@ def val(key, label="À confirmer"):
 def num(n):
     return ("{:,}".format(n)).replace(",", "&nbsp;")
 
+ICON_IG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>'
+ICON_FB = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 8h2V5h-2c-1.7 0-3 1.3-3 3v2H9v3h2v6h3v-6h2.2l.8-3H14V8.5c0-.3.2-.5.5-.5z" fill="currentColor"/></svg>'
 ARROW = '<svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 DOWN = '<svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 PICTO = '<svg class="picto" viewBox="420 220 550 940" aria-hidden="true"><polygon class="p1" points="894.16 379.47 885.15 426.63 906.5 426.63 906.5 851.64 679.12 851.64 670.11 898.8 953.66 898.8 953.66 379.47 894.16 379.47"/><polygon class="p1" points="481.54 426.63 722.44 426.63 731.45 379.47 434.37 379.47 434.37 898.8 507.4 898.8 516.41 851.64 481.54 851.64 481.54 426.63"/><polygon class="p2" points="861.4 229.3 820.4 229.3 737.01 650.75 638.85 525.16 523.33 1149.33 564.19 1149.33 659.9 627.39 758.19 753.11 861.4 229.3"/></svg>'
@@ -273,6 +277,7 @@ def header(p):
       </div>
     </nav>
     <div class="nav-cta">
+      <a class="nav-search-btn nav-ig-btn" href="%(ig)s" target="_blank" rel="noopener" aria-label="Instagram de LIGHT ON BIKE (nouvel onglet)">%(igicon)s</a>
       <button class="nav-search-btn" type="button" data-search-open aria-label="Rechercher sur le site" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.2-3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       %(reg)s
       <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
@@ -282,7 +287,7 @@ def header(p):
   </div>
 </header>
 """ % {"wip": wip, "v": SITE["v"], "c1": cur("parcours"), "c2": cur("infos"), "c3": cur("contact"),
-       "promo": trace(["145", "80"], 432, 300, 26, dots=False), "reg": reg()}
+       "promo": trace(["145", "80"], 432, 300, 26, dots=False), "reg": reg(), "ig": SITE["instagram"], "igicon": ICON_IG}
 
 def footer(p):
     scripts = '<script src="assets/js/site.js?v=%s"></script>\n<script src="assets/js/search.js?v=%s"></script>\n' % (SITE["v"], SITE["v"])
@@ -320,10 +325,16 @@ def footer(p):
         <a href="mailto:%(email)s">%(email)s</a>
         <a href="tel:%(tel)s">%(phone)s</a>
         <a href="contact.html">Nous écrire</a>
+        <a href="%(ig)s" target="_blank" rel="noopener">Instagram</a>
+        <a href="%(fb)s" target="_blank" rel="noopener">Facebook</a>
       </div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 LIGHT ON. Tous droits réservés. · <a href="mentions-legales.html">Mentions légales &amp; confidentialité</a></span>
+      <div class="socials">
+        <a href="%(ig)s" target="_blank" rel="noopener" aria-label="Instagram">%(igicon)s</a>
+        <a href="%(fb)s" target="_blank" rel="noopener" aria-label="Facebook">%(fbicon)s</a>
+      </div>
     </div>
   </div>
 </footer>
@@ -331,7 +342,8 @@ def footer(p):
 %(scripts)s</body>
 </html>
 """ % {"v": SITE["v"], "id80": R["80"]["id"], "id145": R["145"]["id"], "reg": reg("S'inscrire", ""),
-       "email": SITE["email"], "phone": SITE["phone"], "tel": SITE["phone_href"], "scripts": scripts}
+       "email": SITE["email"], "phone": SITE["phone"], "tel": SITE["phone_href"], "scripts": scripts,
+       "ig": SITE["instagram"], "fb": SITE["facebook"], "igicon": ICON_IG, "fbicon": ICON_FB}
 
 
 # ----------------------------------------------------------------------------

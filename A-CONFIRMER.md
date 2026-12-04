@@ -1,14 +1,13 @@
 # LIGHT ON BIKE Pierre-Percée - informations en attente
 
 Liste tenue à jour à chaque échange. Sur le site, ces points portent la mention « À confirmer » ou « À venir ».
-Dernière mise à jour : 01/12/2026.
+Dernière mise à jour : 04/12/2026.
 
 ## À redemander (annoncé « à venir » ou « plus tard »)
 
 - [ ] **Lien d'inscription** (ouverture le mardi 15 décembre 2026 - 20h) -> `registration_url` dans `tools/build.py`
 - [ ] **Conditions de participation** : âge minimum, licence, justificatif médical
 - [ ] **Ravitaillements** : nombre, emplacements (km), contenu, ravitaillement d'arrivée
-- [ ] **Réseaux sociaux** de LIGHT ON BIKE (Instagram, Facebook...) : aucun lien affiché pour l'instant
 - [ ] **Newsletter** (formulaire Brevo du site trail) : à reprendre ou non
 - [ ] **Versions EN / DE** du site : à faire ou non
 
@@ -16,7 +15,7 @@ Dernière mise à jour : 01/12/2026.
 
 - [ ] **Matériel obligatoire** (casque, éclairage, réparation) et vélos acceptés
 - [ ] **Règlement** : texte complet (la page n'en contient que la trame et les éléments confirmés)
-- [ ] **Retrait des dossards** : jours, horaires, pièces à présenter (lieu confirmé : Base de Loisirs Pierre-Percée)
+- [ ] **Retrait des dossards** : pièces à présenter (lieu et horaires confirmés)
 - [ ] **Programme** : horaires d'accueil, temps limites, classements et récompenses
 - [ ] **Stationnement** : parkings et consignes d'arrivée
 - [ ] **Date de clôture** des inscriptions
@@ -25,6 +24,8 @@ Dernière mise à jour : 01/12/2026.
 ## Confirmé
 
 - Ouverture des inscriptions : mardi 15 décembre 2026 à 20h.
+- Retrait des dossards : Base de Loisirs Pierre-Percée, samedi 4 septembre 2027 de 17h à 19h et dimanche 5 septembre à partir de 7h.
+- Réseaux sociaux : Instagram @lighton_bike (https://www.instagram.com/lighton_bike/), Facebook https://www.facebook.com/profile.php?id=61596804343032 (en-tête, pied de page, page Contact, données Google).
 - Appellations 80 KM et 145 KM conservées (tracés : 80,5 km et 147,9 km, distance exacte affichée sur les pages parcours).
 - Photos du triathlon de Pierre-Percée 2022 (séquence vélo) validées.
 - Tarifs : 39 € (80 KM), 49 € (145 KM).

@@ -121,7 +121,7 @@ def all_pages(b):
   </section>""" % track
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "SportsOrganization", "@id": SITE["base_url"] + "#organisation", "name": "LIGHT ON", "legalName": "Association Woippy Triathlon",
-         "url": SITE["base_url"], "email": SITE["email"], "telephone": SITE["phone_href"],
+         "url": SITE["base_url"], "email": SITE["email"], "telephone": SITE["phone_href"], "sameAs": [SITE["instagram"], SITE["facebook"]],
          "address": {"@type": "PostalAddress", "streetAddress": "7 rue Paul Déroulède", "postalCode": "57140", "addressLocality": "Woippy", "addressCountry": "FR"}},
         {"@type": "SportsEvent", "@id": SITE["base_url"] + "#evenement", "name": "LIGHT ON BIKE Pierre-Percée** 2027", "sport": "Cycling",
          "description": "Cyclosportive chronométrée au départ de la Base de Loisirs Pierre-Percée : 80 KM* et 145 KM**, le dimanche 5 septembre 2027.",
@@ -490,12 +490,16 @@ def all_pages(b):
       <div class="tl-head reveal">
         <span class="eyebrow">Programme</span>
         <h2 class="h-sec" style="max-width:18ch;">Le déroulé de la <span class="nw">journée<span class="sq">.</span></span></h2>
-        <p class="lede">La date et les départs sont fixés. Le reste du programme sera publié ici dès qu'il est validé.</p>
+        <p class="lede">La date, les départs et le retrait des dossards sont fixés. Le reste du programme sera publié ici dès qu'il est validé.</p>
       </div>
       <div class="timeline">
         <div class="tl-group reveal">
+          <div class="tl-dayhead"><span class="d">Samedi 4 septembre 2027</span><span class="d-sub">Veille de course</span></div>
+          <div class="tl-row"><div class="tl-time">17:00</div><div><div class="tl-title">Retrait des dossards</div><div class="tl-desc">De 17h à 19h, à la Base de Loisirs Pierre-Percée.</div></div><span class="tl-tag">Base de Loisirs</span></div>
+        </div>
+        <div class="tl-group reveal">
           <div class="tl-dayhead"><span class="d">%(date)s</span><span class="d-sub">Jour de course</span></div>
-          <div class="tl-row"><div class="tl-time">%(tbc_s)s</div><div><div class="tl-title">Accueil &amp; retrait des dossards</div><div class="tl-desc">À la Base de Loisirs Pierre-Percée. Horaires à venir.</div></div><span class="tl-tag">Base de Loisirs</span></div>
+          <div class="tl-row"><div class="tl-time">07:00</div><div><div class="tl-title">Retrait des dossards</div><div class="tl-desc">À partir de 7h, à la Base de Loisirs Pierre-Percée.</div></div><span class="tl-tag">Base de Loisirs</span></div>
           <div class="tl-row"><div class="tl-time">08:00</div><div><div class="tl-title">Départ · 145 KM**</div><div class="tl-desc">Le grand format part en premier.</div></div><span class="tl-tag">145 KM**</span></div>
           <div class="tl-row"><div class="tl-time">09:00</div><div><div class="tl-title">Départ · 80 KM*</div><div class="tl-desc">Une heure plus tard, c'est au tour du 80.</div></div><span class="tl-tag">80 KM*</span></div>
           <div class="tl-row"><div class="tl-time">%(tbc_s)s</div><div><div class="tl-title">Arrivées &amp; après-course</div><div class="tl-desc">Retour à la Base de Loisirs Pierre-Percée. Temps limites et suite du programme à venir.</div></div><span class="tl-tag">Arrivée</span></div>
@@ -551,10 +555,10 @@ def all_pages(b):
                      ("En voiture", "<a class=\"ln\" href=\"https://www.google.com/maps/dir/?api=1&amp;destination=%.5f,%.5f\" target=\"_blank\" rel=\"noopener\">Itinéraire vers le départ</a>. Covoiturer entre cyclistes, c'est moins de voitures sur place et plus de monde pour porter les vélos." % tuple(R["80"]["start"])),
                      ("Stationnement", "Parkings, fléchage et consignes d'arrivée&nbsp;: %s" % tbc())], slot="acces"),
        "dossards": sec("dossards", "Retrait des dossards", 'Récupérer son <span class="nw">dossard<span class="sq">.</span></span>',
-                       "Le retrait se fait à la Base de Loisirs Pierre-Percée, là où tout se passe&nbsp;: départ, arrivée, dossards.",
-                       [("Où", "À la Base de Loisirs Pierre-Percée, à proximité de Celles-sur-Plaine."),
-                        ("Quand", "Jours et horaires de retrait, pièces à présenter&nbsp;: %s" % tbc()),
-                        ("À prévoir large", "Le 145 KM** part à 8h, le 80 KM* à 9h. Mieux vaut arriver avec de l'avance&nbsp;: un pneu à regonfler prend toujours plus de temps que prévu.")], flip=True),
+                       "Deux créneaux, à la Base de Loisirs Pierre-Percée, là où tout se passe&nbsp;: la veille au soir ou le matin même.",
+                       [("La veille", "Samedi 4 septembre 2027, de 17h à 19h. Le plus confortable&nbsp;: le dimanche matin, il ne reste plus qu'à gonfler les pneus."),
+                        ("Le jour J", "Dimanche 5 septembre 2027, à partir de 7h. Le 145 KM** part à 8h&nbsp;: venez tôt, un pneu à regonfler prend toujours plus de temps que prévu."),
+                        ("Pièces à présenter", "Justificatifs demandés au retrait&nbsp;: %s" % tbc())], flip=True),
        "ravitos": sec("ravitaillements", "Ravitaillements", 'Manger et boire en <span class="nw">route<span class="sq">.</span></span>',
                       "[[kmr80]] km pour l'un, [[kmr145]] km pour l'autre&nbsp;: les bidons ne suffiront pas. Le plan des ravitaillements sera publié avec le programme.",
                       [("Sur les parcours", "Nombre, emplacements et contenu des ravitaillements&nbsp;: %s" % tbc("À venir")),
@@ -582,7 +586,7 @@ def all_pages(b):
         ("Combien coûte l'inscription&nbsp;?", "39&nbsp;€ pour le 80 KM* et 49&nbsp;€ pour le 145 KM**."),
         ("L'épreuve est-elle chronométrée&nbsp;?", "Oui&nbsp;: LIGHT ON BIKE Pierre-Percée** est une cyclosportive chronométrée, sur les deux formats. On peut viser un temps, ou juste viser le sommet du Donon."),
         ("Les routes sont-elles fermées à la circulation&nbsp;?", "Non&nbsp;: les parcours empruntent des routes ouvertes à la circulation, avec priorités de passage. Le dispositif sera détaillé dans le <a class=\"ln\" href=\"reglement.html\">règlement</a>."),
-        ("Où retirer son dossard&nbsp;?", "À la Base de Loisirs Pierre-Percée. Jours et horaires de retrait&nbsp;: %s" % tbc()),
+        ("Où et quand retirer son dossard&nbsp;?", "À la Base de Loisirs Pierre-Percée, le samedi 4 septembre 2027 de 17h à 19h, ou le dimanche 5 septembre à partir de 7h. Pièces à présenter&nbsp;: %s" % tbc()),
         ("Faut-il une licence ou un certificat médical&nbsp;?", "Les conditions de participation (âge, licence, justificatif médical)&nbsp;: %s Elles seront précisées dans le <a class=\"ln\" href=\"reglement.html\">règlement</a>." % tbc("À venir")),
         ("Y a-t-il des ravitaillements&nbsp;?", "Le nombre et l'emplacement des ravitaillements&nbsp;: %s" % tbc("À venir")),
         ("Quel matériel est obligatoire&nbsp;?", "La liste du matériel obligatoire et des vélos acceptés&nbsp;: %s" % tbc()),
@@ -656,7 +660,11 @@ def all_pages(b):
       %(a5)s
 
       <h2>Article 6 · Retrait des dossards</h2>
-      <p>Le retrait des dossards se fait à la Base de Loisirs Pierre-Percée.</p>
+      <p>Le retrait des dossards se fait à la Base de Loisirs Pierre-Percée&nbsp;:</p>
+      <ul>
+        <li>le samedi 4 septembre 2027, de 17h00 à 19h00&nbsp;;</li>
+        <li>le dimanche 5 septembre 2027, à partir de 7h00.</li>
+      </ul>
       %(a6)s
 
       <h2>Article 7 · Matériel</h2>
@@ -694,7 +702,7 @@ def all_pages(b):
        "a3": pend("Reste du programme (accueil, arrivées, classements et récompenses)"),
        "a4": pend("Âge minimum, licences acceptées, justificatif médical"),
        "a5": pend("Plateforme d'inscription et date de clôture"),
-       "a6": pend("Jours, horaires et pièces à présenter"),
+       "a6": pend("Pièces à présenter"),
        "a7": pend("Matériel obligatoire (casque, éclairage, réparation), vélos acceptés"),
        "a8": pend("Détail des priorités de passage, signaleurs, assistance médicale"),
        "a9": pend("Nombre et emplacements des ravitaillements"),
@@ -769,7 +777,7 @@ def all_pages(b):
     <div class="glow a" aria-hidden="true"></div>
     <div class="wrap">
       <h1><span class="eyebrow page-kicker">Contact</span> Une question&nbsp;? On vous <span class="nw"><em>répond</em><span class="sq">.</span></span></h1>
-      <p class="lede">Parcours, inscriptions, bénévolat, partenariat&nbsp;: une seule adresse pour tout LIGHT ON BIKE Pierre-Percée**.</p>
+      <p class="lede">Parcours, inscriptions, bénévolat, partenariat&nbsp;: une seule adresse pour tout LIGHT ON BIKE Pierre-Percée**. Et pour suivre la préparation, c'est sur Instagram et Facebook.</p>
     </div>
   </section>
 
@@ -779,6 +787,8 @@ def all_pages(b):
       <div class="icard-grid rows">
         <div class="icard reveal"><h3>E-mail</h3><p><a class="contact-big" href="mailto:%(mail)s%(q)s">%(mail)s</a></p></div>
         <div class="icard reveal"><h3>Téléphone</h3><p><a class="contact-big nw" href="tel:%(tel)s">%(phone)s</a></p></div>
+        <div class="icard reveal" id="suivre"><h3>Instagram</h3><p><a class="contact-big" href="%(ig)s" target="_blank" rel="noopener">%(igh)s</a></p></div>
+        <div class="icard reveal"><h3>Facebook</h3><p><a class="contact-big" href="%(fb)s" target="_blank" rel="noopener">LIGHT ON BIKE</a></p></div>
       </div>
       <div class="hero-actions reveal" style="margin-top:32px;">
         <a class="btn btn-primary" href="mailto:%(mail)s%(q)s">Nous écrire</a>
@@ -803,7 +813,7 @@ def all_pages(b):
     </div>
   </section>
 %(cta)s
-""" % {"mail": mail, "q": q, "tel": SITE["phone_href"], "phone": SITE["phone"],
+""" % {"mail": mail, "q": q, "tel": SITE["phone_href"], "phone": SITE["phone"], "ig": SITE["instagram"], "igh": SITE["instagram_handle"], "fb": SITE["facebook"],
        "cta": cta_slim('Et sinon, on <em class="pt">roule&nbsp;?</em>', "80 KM* ou 145 KM**&nbsp;: les parcours sont en ligne.", '<a class="btn btn-ghost" href="parcours.html">Voir les parcours</a>')}
     pages.append({"file": "contact.html", "title": "Contact · LIGHT ON BIKE Pierre-Percée**",
                   "desc": "Contacter l'équipe LIGHT ON BIKE Pierre-Percée** : questions sur les parcours, les inscriptions, le bénévolat ou un partenariat.", "body": body})
