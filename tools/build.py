@@ -54,6 +54,11 @@ PARTNERS = [  # (nom, lien, logo sur fond clair, logo blanc pour le bandeau, cla
 ]
 
 R = json.loads((ROOT / "tools/data/routes-built.json").read_text())
+# Distance communiquée : le grand format s'annonce « 145 km » partout (le tracé OpenRunner mesure un peu plus).
+# Cartes, profils et fichiers GPX gardent, eux, les données réelles du tracé.
+OFFICIAL_KM = {"145": 145}
+for _k, _v in OFFICIAL_KM.items():
+    R[_k]["km"], R[_k]["km_num"] = str(_v), _v
 
 # Chiffres des tracés, insérés dans les textes par finalize() : [[km80]], [[up145]]...
 NUMS = {}
@@ -63,7 +68,7 @@ for _k in ("80", "145"):
     NUMS["up" + _k] = ("{:,}".format(R[_k]["ascent"])).replace(",", "&nbsp;")
     NUMS["upraw" + _k] = str(R[_k]["ascent"])
     NUMS["donon" + _k] = str(round([c for c in R[_k]["cols"] if "Donon" in c["n"]][0]["km"]))
-NUMS["kmdiff"] = str(round(R["145"]["km_num"] - R["80"]["km_num"]))
+NUMS["kmdiff"] = str(145 - 80)   # écart entre les deux formats tels qu'annoncés
 NUMS["col1"] = str(round(R["80"]["cols"][0]["km"]))
 
 def finalize(s):

@@ -295,7 +295,7 @@ def all_pages(b):
       <div class="sec-head">
         <span class="eyebrow">Comparatif</span>
         <h2 class="h-sec" style="max-width:20ch;">Les deux formats en un coup <span class="nw">d'œil<span class="sq">.</span></span></h2>
-        <p class="lede">Distances, dénivelés et altitudes sont ceux des tracés publiés sur OpenRunner. Les lignes marquées «&nbsp;À venir&nbsp;» seront complétées au fil des annonces.</p>
+        <p class="lede">Dénivelés, altitudes et cols sont ceux des tracés publiés sur OpenRunner. Les lignes marquées «&nbsp;À venir&nbsp;» seront complétées au fil des annonces.</p>
       </div>
       <div class="cmp-wrap">
         <table class="cmp two">
@@ -304,7 +304,7 @@ def all_pages(b):
             <tr><td></td><th scope="col"><a href="parcours-80-km.html">80 KM<em>*</em></a></th><th scope="col"><a href="parcours-145-km.html">145 KM<em>**</em></a></th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Distance exacte</th><td>%(km80)s km</td><td>%(km145)s km</td></tr>
+            <tr><th scope="row">Distance</th><td>%(km80)s km</td><td>%(km145)s km</td></tr>
             <tr><th scope="row">Dénivelé positif</th><td>%(up80)s m</td><td>%(up145)s m</td></tr>
             <tr><th scope="row">Départ</th><td>9h</td><td>8h</td></tr>
             <tr><th scope="row">Tarif</th><td>%(p80)s</td><td>%(p145)s</td></tr>
@@ -390,7 +390,7 @@ def all_pages(b):
       </div>
 
       <dl class="keyfigs">
-        <div><dt>Distance exacte</dt><dd>%(km)s km</dd></div>
+        <div><dt>Distance</dt><dd>%(km)s km</dd></div>
         <div><dt>Dénivelé positif</dt><dd>%(up)s m</dd></div>
         <div><dt>Dénivelé négatif</dt><dd>%(dn)s m</dd></div>
         <div><dt>Point haut</dt><dd>%(max)s m<small>au km %(maxkm)s</small></dd></div>
