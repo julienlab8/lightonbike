@@ -54,9 +54,9 @@ PARTNERS = [  # (nom, lien, logo sur fond clair, logo blanc pour le bandeau, cla
 ]
 
 R = json.loads((ROOT / "tools/data/routes-built.json").read_text())
-# Distance communiquée : le grand format s'annonce « 145 km » partout (le tracé OpenRunner mesure un peu plus).
+# Distances communiquées : « 80 km » et « 145 km » partout (les tracés OpenRunner mesurent 80,5 et 147,9 km).
 # Cartes, profils et fichiers GPX gardent, eux, les données réelles du tracé.
-OFFICIAL_KM = {"145": 145}
+OFFICIAL_KM = {"80": 80, "145": 145}
 for _k, _v in OFFICIAL_KM.items():
     R[_k]["km"], R[_k]["km_num"] = str(_v), _v
 

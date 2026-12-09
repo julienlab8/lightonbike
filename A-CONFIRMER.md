@@ -26,7 +26,7 @@ Dernière mise à jour : 09/12/2026.
 - Ouverture des inscriptions : mardi 15 décembre 2026 à 20h.
 - Retrait des dossards : Base de Loisirs Pierre-Percée, samedi 4 septembre 2027 de 17h à 19h et dimanche 5 septembre à partir de 7h.
 - Réseaux sociaux : Instagram @lighton_bike (https://www.instagram.com/lighton_bike/), Facebook https://www.facebook.com/profile.php?id=61596804343032 (en-tête, pied de page, page Contact, données Google).
-- Grand format annoncé « 145 km » partout sur le site (09/12/2026) ; le tracé OpenRunner mesure 147,9 km, seuls la carte, le profil et le GPX gardent ces données réelles. Le 80 KM affiche sa distance mesurée : 80,5 km.
+- Distances annoncées partout sur le site : « 80 km » et « 145 km » (09/12/2026). Les tracés OpenRunner mesurent 80,5 et 147,9 km : seuls la carte, le profil et le GPX gardent ces données réelles.
 - Photos du triathlon de Pierre-Percée 2022 (séquence vélo) validées.
 - Tarifs : 39 € (80 KM), 49 € (145 KM).
 - Site ouvert au public le 14/11/2026 : bandeau « version de travail » et blocage Google retirés ; les points en attente s'affichent « À venir ».
