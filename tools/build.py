@@ -24,7 +24,7 @@ SITE = {
     "wip": False,                # bandeau « version de travail » + noindex ; passer à False à la publication
     "base_url": "https://www.lightonbike.com/",
     "google_site_verification": "37oQssMbwyihMrVjsBHXIvB1MWeMnMnJhG9GNgl3xec",   # valeur « content » de la balise Search Console (méthode « Balise HTML »)
-    "registration_url": "https://in.njuko.com/light-on-bike-pierre-percee",   # lien d'inscription njuko ; vide = boutons vers infos.html#inscriptions
+    "registration_url": "https://in.njuko.com/light-on-bike-pierre-percee/",   # lien d'inscription njuko ; vide = boutons vers infos.html#inscriptions
     "registration_close": "jeudi 2 septembre 2027 - 20h",
     "registration_opens": "mardi 15 décembre 2026 - 20h",
     "places": "400 places par format",
