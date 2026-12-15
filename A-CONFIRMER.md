@@ -1,29 +1,26 @@
 # LIGHT ON BIKE Pierre-Percée - informations en attente
 
 Liste tenue à jour à chaque échange. Sur le site, ces points portent la mention « À confirmer » ou « À venir ».
-Dernière mise à jour : 09/12/2026.
+Dernière mise à jour : 15/12/2026.
 
 ## À redemander (annoncé « à venir » ou « plus tard »)
 
-- [ ] **Lien d'inscription** (ouverture le mardi 15 décembre 2026 - 20h) -> `registration_url` dans `tools/build.py`
-- [ ] **Conditions de participation** : âge minimum, licence, justificatif médical
 - [ ] **Ravitaillements** : nombre, emplacements (km), contenu, ravitaillement d'arrivée
 - [ ] **Newsletter** (formulaire Brevo du site trail) : à reprendre ou non
 - [ ] **Versions EN / DE** du site : à faire ou non
 
 ## Sans réponse pour l'instant
 
-- [ ] **Matériel obligatoire** (casque, éclairage, réparation) et vélos acceptés
-- [ ] **Règlement** : texte complet (la page n'en contient que la trame et les éléments confirmés)
-- [ ] **Retrait des dossards** : pièces à présenter (lieu et horaires confirmés)
+- [ ] **Règlement**, articles encore « À venir » : reste du programme (art. 3), signaleurs et assistance médicale (art. 8), ravitaillements (art. 9), temps limites (art. 10), assurances (art. 11), environnement (art. 13)
 - [ ] **Programme** : horaires d'accueil, temps limites, classements et récompenses
 - [ ] **Stationnement** : parkings et consignes d'arrivée
-- [ ] **Date de clôture** des inscriptions
 - [ ] **Partenaires** : niveaux éventuels (institutionnel, majeur...) ; affichés sans hiérarchie pour l'instant
 
 ## Confirmé
 
 - Ouverture des inscriptions : mardi 15 décembre 2026 à 20h.
+- Règlement njuko repris sur le site (15/12/2026) : âge minimum (80 km dès 16 ans avec autorisation parentale, 145 km dès 18 ans), justificatif (licence FFC, UFOLEP, FSGT ou FFTri, sinon certificat médical de moins d'un an, déposé en ligne au plus tard deux semaines avant, rien contrôlé au retrait), matériel (casque obligatoire, vélo en bon état, tenue adaptée ; kit de réparation recommandé ; pas d'éclairage obligatoire), VAE hors classement à déclarer, priorité aux intersections et code de la route, annulation 50 % sur certificat médical jusqu'à un mois avant, transfert via njuko jusqu'au 2 septembre 2027 20h, droit à l'image.
+- Inscriptions : https://in.njuko.com/light-on-bike-pierre-percee, clôture jeudi 2 septembre 2027 à 20h, 400 dossards par format, maillot vélo inclus (XS à XXL).
 - Retrait des dossards : Base de Loisirs Pierre-Percée, samedi 4 septembre 2027 de 17h à 19h et dimanche 5 septembre à partir de 7h.
 - Réseaux sociaux : Instagram @lighton_bike (https://www.instagram.com/lighton_bike/), Facebook https://www.facebook.com/profile.php?id=61596804343032 (en-tête, pied de page, page Contact, données Google).
 - Distances annoncées partout sur le site : « 80 km » et « 145 km » (09/12/2026). Les tracés OpenRunner mesurent 80,5 et 147,9 km : seuls la carte, le profil et le GPX gardent ces données réelles.

@@ -24,7 +24,8 @@ SITE = {
     "wip": False,                # bandeau « version de travail » + noindex ; passer à False à la publication
     "base_url": "https://www.lightonbike.com/",
     "google_site_verification": "37oQssMbwyihMrVjsBHXIvB1MWeMnMnJhG9GNgl3xec",   # valeur « content » de la balise Search Console (méthode « Balise HTML »)
-    "registration_url": "",      # lien d'inscription (à venir) ; vide = aucun lien externe, boutons vers infos.html#inscriptions
+    "registration_url": "https://in.njuko.com/light-on-bike-pierre-percee",   # lien d'inscription njuko ; vide = boutons vers infos.html#inscriptions
+    "registration_close": "jeudi 2 septembre 2027 - 20h",
     "registration_opens": "mardi 15 décembre 2026 - 20h",
     "places": "400 places par format",
     "date": "Dimanche 5 septembre 2027",
@@ -38,7 +39,7 @@ SITE = {
     "instagram": "https://www.instagram.com/lighton_bike/", "instagram_handle": "@lighton_bike",
     "facebook": "https://www.facebook.com/profile.php?id=61596804343032",
     "phone": "03 74 47 56 52", "phone_href": "+33374475652",
-    "v": "20261204a",            # à changer après chaque modification CSS/JS
+    "v": "20261215a",            # à changer après chaque modification CSS/JS
 }
 START = {"80": "9h", "145": "8h"}          # horaires de départ confirmés
 # Étoiles : les textes sont écrits avec « 80 KM* », « 145 KM** » et « Pierre-Percée** » ;

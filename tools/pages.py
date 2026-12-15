@@ -129,8 +129,8 @@ def all_pages(b):
          "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
          "location": {"@type": "Place", "name": SITE["place"], "geo": {"@type": "GeoCoordinates", "latitude": round(R["80"]["start"][0], 4), "longitude": round(R["80"]["start"][1], 4)}},
          "image": [SITE["base_url"] + "assets/img/partage.jpg"],
-         "offers": [{"@type": "Offer", "name": "80 KM", "price": "39", "priceCurrency": "EUR", "url": SITE["base_url"] + "infos.html#inscriptions", "validFrom": "2026-12-15T20:00:00+01:00"},
-                    {"@type": "Offer", "name": "145 KM", "price": "49", "priceCurrency": "EUR", "url": SITE["base_url"] + "infos.html#inscriptions", "validFrom": "2026-12-15T20:00:00+01:00"}],
+         "offers": [{"@type": "Offer", "name": "80 KM", "price": "39", "priceCurrency": "EUR", "url": SITE["registration_url"] or SITE["base_url"] + "infos.html#inscriptions", "validFrom": "2026-12-15T20:00:00+01:00"},
+                    {"@type": "Offer", "name": "145 KM", "price": "49", "priceCurrency": "EUR", "url": SITE["registration_url"] or SITE["base_url"] + "infos.html#inscriptions", "validFrom": "2026-12-15T20:00:00+01:00"}],
          "organizer": {"@id": SITE["base_url"] + "#organisation"}, "url": SITE["base_url"]}]},
         ensure_ascii=False, indent=1)
     body = """
@@ -182,7 +182,7 @@ def all_pages(b):
         <div><dt>Format</dt><dd>%(status)s<span>Routes ouvertes, avec priorités de passage</span></dd></div>
         <div><dt>Distances</dt><dd>80 KM* · 145 KM**<span>%(up80)s m et %(up145)s m de D+. Trois cols sur le 80, six sur le 145</span></dd></div>
         <div><dt>Départs</dt><dd>8h · 9h<span>Le 145 part en premier, le 80 une heure après</span></dd></div>
-        <div><dt>Inscriptions</dt><dd>%(opens)s<span>%(places)s. %(p80)s le 80 KM*, %(p145)s le 145 KM**</span></dd></div>
+        <div><dt>Inscriptions</dt><dd>%(opens)s<span>%(places)s. %(p80)s le 80 KM*, %(p145)s le 145 KM**, maillot vélo inclus</span></dd></div>
       </dl>
     </div>
   </section>
@@ -312,6 +312,8 @@ def all_pages(b):
             <tr><th scope="row">Altitude</th><td>De %(min80)s à %(max80)s m</td><td>De %(min145)s à %(max145)s m</td></tr>
             <tr><th scope="row">Cols</th><td>3&nbsp;: %(cols80)s</td><td>6&nbsp;: %(cols145)s</td></tr>
             <tr><th scope="row">Places</th><td>400</td><td>400</td></tr>
+            <tr><th scope="row">Âge minimum</th><td>16 ans le jour de l'épreuve, autorisation parentale pour les mineurs</td><td>18 ans le jour de l'épreuve</td></tr>
+            <tr><th scope="row">Inclus</th><td>Maillot vélo, du XS au XXL</td><td>Maillot vélo, du XS au XXL</td></tr>
             <tr><th scope="row">Chronométrage</th><td>Oui</td><td>Oui</td></tr>
             <tr><th scope="row">Ravitaillements</th><td>%(soon)s</td><td>%(soon)s</td></tr>
             <tr><th scope="row">Temps limite</th><td>%(tbc)s</td><td>%(tbc)s</td></tr>
@@ -331,7 +333,7 @@ def all_pages(b):
         <div>
           <span class="eyebrow">Règlement</span>
           <h3>Avant de prendre le départ</h3>
-          <p>Conditions de participation, matériel, circulation sur route ouverte&nbsp;: tout sera dans le règlement.</p>
+          <p>Âge minimum, justificatif, matériel, circulation sur route ouverte, annulation&nbsp;: tout est dans le règlement.</p>
         </div>
         <a class="btn btn-ghost" href="reglement.html">Lire le règlement
           %(arrow)s
@@ -434,7 +436,7 @@ def all_pages(b):
       <div class="icard-grid three">
         <div class="icard reveal"><h3>Pour qui&nbsp;?</h3><p>%(who)s</p></div>
         <div class="icard reveal"><h3>Ravitaillements</h3><p>Nombre et emplacements des ravitaillements&nbsp;: %(soon)s Ils seront reportés sur la carte dès qu'ils sont fixés.</p></div>
-        <div class="icard reveal"><h3>Chrono &amp; circulation</h3><p>Épreuve chronométrée, sur routes ouvertes à la circulation avec priorités de passage. Temps limite&nbsp;: %(tbc)s Le détail sera dans le <a class="ln" href="reglement.html">règlement</a>.</p></div>
+        <div class="icard reveal"><h3>Chrono &amp; circulation</h3><p>Épreuve chronométrée sur routes ouvertes&nbsp;: priorité aux coureurs aux intersections, code de la route pour le reste. Temps limite&nbsp;: %(tbc)s Tout est dans le <a class="ln" href="reglement.html">règlement</a>.</p></div>
       </div>
       <div class="other-format reveal" style="margin-top:clamp(40px,5vw,64px);">
         <div><span class="c-lab">L'autre format</span><p>%(other_txt)s</p></div>
@@ -472,7 +474,7 @@ def all_pages(b):
         return '\n  <section class="pad" id="%s"%s>\n    <div class="wrap">\n      %s\n      %s\n    </div>\n  </section>\n' % (
             id_, "" if first else ' style="padding-top:0;"', head_, grid)
 
-    reg_state = ("Les inscriptions sont ouvertes." if SITE["registration_url"] else "Ouverture des inscriptions le %s." % SITE["registration_opens"])
+    reg_state = ("Inscriptions ouvertes à partir du %s." if SITE["registration_url"] else "Ouverture des inscriptions le %s.") % SITE["registration_opens"]
     body = """
   <!-- ============ PAGE HERO ============ -->
   <section class="page-hero%(hasimg)s cut">
@@ -514,16 +516,16 @@ def all_pages(b):
       <div class="sec-head">
         <span class="eyebrow">Inscriptions</span>
         <h2 class="h-sec" style="max-width:18ch;">S'inscrire à <span class="nw">l'épreuve<span class="sq">.</span></span></h2>
-        <p class="lede">400 places sur le 80 KM*, 400 sur le 145 KM**. Ouverture des inscriptions le %(opens)s&nbsp;: mettez un rappel.</p>
+        <p class="lede">400 places sur le 80 KM*, 400 sur le 145 KM**. Inscriptions en ligne sur njuko, du %(opens)s au %(close)s&nbsp;: mettez un rappel.</p>
       </div>
       <div class="reg-box reveal">
         <div><span class="lab">Où en est-on&nbsp;?</span><p>%(reg_state)s<small>%(reg_note)s</small></p></div>
         %(reg_btn)s
       </div>
       <div class="icard-grid three steps">
-        <div class="icard reveal"><h3>Choisir son parcours</h3><p><a class="ln" href="parcours-80-km.html">80 KM*</a> ou <a class="ln" href="parcours-145-km.html">145 KM**</a>&nbsp;: cartes, profils et traces GPX sont en ligne pour vous décider.</p></div>
-        <div class="icard reveal"><h3>Ouverture &amp; places</h3><p>Ouverture le %(opens)s, en ligne. 400 places par format. Tarifs&nbsp;: %(p80)s pour le 80 KM*, %(p145)s pour le 145 KM**.</p></div>
-        <div class="icard reveal"><h3>Conditions de participation</h3><p>Âge minimum, licence ou justificatif médical&nbsp;: %(soon)s Ils figureront dans le <a class="ln" href="reglement.html">règlement</a>.</p></div>
+        <div class="icard reveal"><h3>Choisir son parcours</h3><p><a class="ln" href="parcours-80-km.html">80 KM*</a> dès 16 ans, avec autorisation parentale pour les mineurs. <a class="ln" href="parcours-145-km.html">145 KM**</a> dès 18 ans. L'âge s'entend le jour de l'épreuve.</p></div>
+        <div class="icard reveal"><h3>Tarif &amp; maillot</h3><p>%(p80)s pour le 80 KM*, %(p145)s pour le 145 KM**, maillot vélo inclus&nbsp;: taille à choisir à l'inscription, du XS au XXL. Clôture le %(close_long)s, dans la limite des 400 dossards par format.</p></div>
+        <div class="icard reveal"><h3>Justificatif</h3><p>Licence compétition FFC, UFOLEP, FSGT ou FFTri en cours de validité. Sinon, certificat médical de non-contre-indication au cyclisme en compétition de moins d'un an. À déposer en ligne, depuis votre espace participant, au plus tard deux semaines avant l'épreuve.</p></div>
       </div>
     </div>
   </section>
@@ -545,8 +547,8 @@ def all_pages(b):
   </section>
 %(cta)s
 """ % {"hasimg": " has-img" if photo("hero-infos") else "", "hero_img": photo("hero-infos", "", "100vw", cls="ph-bg", eager=True),
-       "date": date, "tbc_s": tbc("À venir"), "tbc": tbc(), "soon": tbc("À venir"), "opens": SITE["registration_opens"], "p80": SITE["price_80"], "p145": SITE["price_145"], "arrow": ARROW, "reg_state": reg_state,
-       "reg_note": ("Rendez-vous sur la plateforme d'inscription." if SITE["registration_url"]
+       "date": date, "tbc_s": tbc("À venir"), "tbc": tbc(), "soon": tbc("À venir"), "opens": SITE["registration_opens"], "close": SITE["registration_close"], "close_long": "jeudi 2 septembre 2027 à 20h", "p80": SITE["price_80"], "p145": SITE["price_145"], "arrow": ARROW, "reg_state": reg_state,
+       "reg_note": ("400 dossards par format, 39&nbsp;€ le 80 KM* et 49&nbsp;€ le 145 KM**, maillot vélo inclus. Clôture le jeudi 2 septembre 2027 à 20h." if SITE["registration_url"]
                     else "400 places par format, 39&nbsp;€ le 80 KM* et 49&nbsp;€ le 145 KM**. Le lien d'inscription sera publié ici. Une question d'ici là&nbsp;? <a class=\"ln\" href=\"contact.html\">Écrivez-nous</a>."),
        "reg_btn": (reg() if SITE["registration_url"] else '<a class="btn btn-ghost" href="contact.html">Nous écrire</a>'),
        "acces": sec("acces", "Accès &amp; stationnement", 'Rejoindre le <span class="nw">départ<span class="sq">.</span></span>',
@@ -558,16 +560,16 @@ def all_pages(b):
                        "Deux créneaux, à la Base de Loisirs Pierre-Percée, là où tout se passe&nbsp;: la veille au soir ou le matin même.",
                        [("La veille", "Samedi 4 septembre 2027, de 17h à 19h. Le plus confortable&nbsp;: le dimanche matin, il ne reste plus qu'à gonfler les pneus."),
                         ("Le jour J", "Dimanche 5 septembre 2027, à partir de 7h. Le 145 KM** part à 8h&nbsp;: venez tôt, un pneu à regonfler prend toujours plus de temps que prévu."),
-                        ("Pièces à présenter", "Justificatifs demandés au retrait&nbsp;: %s" % tbc())], flip=True),
+                        ("Rien à présenter", "Le justificatif se dépose en ligne, au plus tard deux semaines avant l'épreuve&nbsp;: rien n'est contrôlé au retrait des dossards.")], flip=True),
        "ravitos": sec("ravitaillements", "Ravitaillements", 'Manger et boire en <span class="nw">route<span class="sq">.</span></span>',
                       "[[kmr80]] km pour l'un, [[kmr145]] km pour l'autre&nbsp;: les bidons ne suffiront pas. Le plan des ravitaillements sera publié avec le programme.",
                       [("Sur les parcours", "Nombre, emplacements et contenu des ravitaillements&nbsp;: %s" % tbc("À venir")),
                        ("À l'arrivée", "Ravitaillement d'arrivée et restauration sur place&nbsp;: %s" % tbc("À venir")),
                        ("En attendant", "Partez avec vos bidons pleins et de quoi manger dans les poches&nbsp;: le premier col arrive dès le km [[col1]], sur les deux parcours.")]),
        "materiel": sec("materiel", "Matériel", 'Préparer son <span class="nw">vélo<span class="sq">.</span></span>',
-                       "Les deux parcours empruntent uniquement des routes, ouvertes à la circulation. La liste du matériel obligatoire sera fixée par le règlement.",
-                       [("Le vélo", "Deux tracés 100&nbsp;%% route, avec %s m de D+ sur le 80 KM* et %s m sur le 145 KM**&nbsp;: un vélo révisé et des freins en forme, c'est le minimum." % (num(R["80"]["ascent"]), num(R["145"]["ascent"]))),
-                        ("Matériel obligatoire", "Casque, éclairage, nécessaire de réparation, types de vélos acceptés&nbsp;: %s" % tbc()),
+                       "Les deux parcours empruntent uniquement des routes, ouvertes à la circulation. Le casque est obligatoire, le reste relève du bon sens.",
+                       [("Le vélo", "Deux tracés 100&nbsp;%% route, avec %s m de D+ sur le 80 KM* et %s m sur le 145 KM**&nbsp;: un vélo révisé et des freins en forme, c'est le minimum. Vélos à assistance électrique acceptés, hors classement, à déclarer à l'inscription." % (num(R["80"]["ascent"]), num(R["145"]["ascent"]))),
+                        ("Obligatoire", "Un casque, un vélo en bon état et une tenue adaptée à la météo. Un kit de réparation est recommandé&nbsp;: chambre à air, démonte-pneus, pompe ou cartouche."),
                         ("La trace", "Les fichiers GPX des deux parcours sont en ligne&nbsp;: <a class=\"ln\" href=\"%s\" download>80 KM*</a> et <a class=\"ln\" href=\"%s\" download>145 KM**</a>. À charger dans votre compteur avant le départ." % (GPX("80"), GPX("145")))], slot="materiel", flip=True),
        "cta": cta_slim('Une question avant de vous inscrire<em class="pt">&nbsp;?</em>', "Écrivez-nous, on répond.", '<a class="btn btn-ghost" href="contact.html">Nous écrire</a>')}
     pages.append({"file": "infos.html", "title": "Infos pratiques · programme, accès, dossards · LIGHT ON BIKE Pierre-Percée**",
@@ -582,14 +584,17 @@ def all_pages(b):
         ("Où trouver la trace GPX&nbsp;?", "Sur la page de chaque parcours, avec la carte et le profil. Téléchargement direct&nbsp;: <a class=\"ln\" href=\"%s\" download>GPX du 80 KM*</a> et <a class=\"ln\" href=\"%s\" download>GPX du 145 KM**</a>. Les deux tracés sont aussi consultables sur OpenRunner." % (GPX("80"), GPX("145"))),
         ("Quels cols sont au programme&nbsp;?", "Sur le 80 KM*&nbsp;: %s. Sur le 145 KM**&nbsp;: %s." % (cols_cell("80"), cols_cell("145"))),
         ("Quand et où a lieu l'événement&nbsp;?", "Le dimanche 5 septembre 2027, à la Base de Loisirs Pierre-Percée, à proximité de Celles-sur-Plaine. Départ et arrivée au même endroit."),
-        ("Comment s'inscrire&nbsp;?", "Les inscriptions ouvrent le %s, en ligne, avec 400 places par format. Le lien d'inscription sera publié sur la page <a class=\"ln\" href=\"infos.html#inscriptions\">Infos pratiques</a>." % SITE["registration_opens"]),
-        ("Combien coûte l'inscription&nbsp;?", "39&nbsp;€ pour le 80 KM* et 49&nbsp;€ pour le 145 KM**."),
+        ("Comment s'inscrire&nbsp;?", "En ligne uniquement, sur <a class=\"ln\" href=\"%s\" target=\"_blank\" rel=\"noopener\">njuko</a>, à partir du %s et jusqu'au jeudi 2 septembre 2027 à 20h, dans la limite des 400 dossards par format." % (SITE["registration_url"], SITE["registration_opens"])),
+        ("Combien coûte l'inscription&nbsp;?", "39&nbsp;€ pour le 80 KM* et 49&nbsp;€ pour le 145 KM**. Le maillot vélo est inclus&nbsp;: taille à choisir à l'inscription, du XS au XXL."),
+        ("À partir de quel âge&nbsp;?", "80 KM*&nbsp;: dès 16 ans le jour de l'épreuve, avec autorisation parentale pour les mineurs. 145 KM**&nbsp;: dès 18 ans."),
         ("L'épreuve est-elle chronométrée&nbsp;?", "Oui&nbsp;: LIGHT ON BIKE Pierre-Percée** est une cyclosportive chronométrée, sur les deux formats. On peut viser un temps, ou juste viser le sommet du Donon."),
-        ("Les routes sont-elles fermées à la circulation&nbsp;?", "Non&nbsp;: les parcours empruntent des routes ouvertes à la circulation, avec priorités de passage. Le dispositif sera détaillé dans le <a class=\"ln\" href=\"reglement.html\">règlement</a>."),
-        ("Où et quand retirer son dossard&nbsp;?", "À la Base de Loisirs Pierre-Percée, le samedi 4 septembre 2027 de 17h à 19h, ou le dimanche 5 septembre à partir de 7h. Pièces à présenter&nbsp;: %s" % tbc()),
-        ("Faut-il une licence ou un certificat médical&nbsp;?", "Les conditions de participation (âge, licence, justificatif médical)&nbsp;: %s Elles seront précisées dans le <a class=\"ln\" href=\"reglement.html\">règlement</a>." % tbc("À venir")),
+        ("Les routes sont-elles fermées à la circulation&nbsp;?", "Non&nbsp;: les routes restent ouvertes. Les coureurs ont la priorité aux intersections&nbsp;; pour le reste, le code de la route s'applique. Détails dans le <a class=\"ln\" href=\"reglement.html\">règlement</a>."),
+        ("Où et quand retirer son dossard&nbsp;?", "À la Base de Loisirs Pierre-Percée, le samedi 4 septembre 2027 de 17h à 19h, ou le dimanche 5 septembre à partir de 7h. Rien à présenter sur place&nbsp;: le justificatif se dépose en ligne avant l'épreuve."),
+        ("Faut-il une licence ou un certificat médical&nbsp;?", "L'un ou l'autre. Une licence compétition FFC, UFOLEP, FSGT ou FFTri en cours de validité suffit. Sans elle (non-licenciés, FFVélo, licences loisir), il faut un certificat médical de non-contre-indication à la pratique du cyclisme en compétition, daté de moins d'un an le jour de l'épreuve. Le justificatif se dépose en ligne depuis l'espace participant, au plus tard deux semaines avant l'épreuve."),
         ("Y a-t-il des ravitaillements&nbsp;?", "Le nombre et l'emplacement des ravitaillements&nbsp;: %s" % tbc("À venir")),
-        ("Quel matériel est obligatoire&nbsp;?", "La liste du matériel obligatoire et des vélos acceptés&nbsp;: %s" % tbc()),
+        ("Quel matériel est obligatoire&nbsp;?", "Le casque, un vélo en bon état et un équipement adapté à la météo. Un kit de réparation est recommandé."),
+        ("Les vélos électriques sont-ils acceptés&nbsp;?", "Oui, hors classement. Il suffit de le déclarer lors de l'inscription."),
+        ("Je ne peux plus venir, que faire&nbsp;?", "Vous pouvez transférer votre dossard depuis votre espace participant njuko, jusqu'au jeudi 2 septembre 2027 à 20h. La cession directe d'un dossard est interdite. Sur certificat médical, 50&nbsp;% des frais d'inscription sont remboursés jusqu'à un mois avant l'épreuve&nbsp;; aucun remboursement ensuite."),
         ("Une autre question&nbsp;?", "Écrivez-nous à <a href=\"mailto:%s\" style=\"color:var(--accent);\">%s</a> ou au <a href=\"tel:%s\" style=\"color:var(--accent);\">%s</a>. On vous répond." % (mail, mail, SITE["phone_href"], SITE["phone"])),
     ]
     body = """
@@ -623,7 +628,7 @@ def all_pages(b):
     <div class="glow a" aria-hidden="true"></div>
     <div class="wrap">
       <h1><span class="eyebrow page-kicker">Règlement</span> Le <span class="nw"><em>règlement</em><span class="sq">.</span></span></h1>
-      <p class="lede">Le règlement complet est en cours de rédaction. Voici les éléments déjà fixés&nbsp;; les articles à venir sont signalés et seront publiés avant l'ouverture des inscriptions.</p>
+      <p class="lede">Tout ce qu'il faut savoir avant de prendre le départ. En vous inscrivant, vous acceptez ce règlement&nbsp;: prenez cinq minutes pour le lire.</p>
     </div>
   </section>
 
@@ -649,15 +654,25 @@ def all_pages(b):
       %(a3)s
 
       <h2>Article 4 · Conditions de participation</h2>
-      %(a4)s
+      <p><strong>Âge minimum</strong>, le jour de l'épreuve&nbsp;:</p>
+      <ul>
+        <li><strong>80 KM*</strong>&nbsp;: 16 ans, avec autorisation parentale pour les mineurs&nbsp;;</li>
+        <li><strong>145 KM**</strong>&nbsp;: 18 ans.</li>
+      </ul>
+      <p><strong>Justificatif</strong>&nbsp;: toute inscription doit être accompagnée de l'un des documents suivants&nbsp;:</p>
+      <ul>
+        <li>une licence compétition FFC, UFOLEP, FSGT ou FFTri en cours de validité le jour de l'épreuve&nbsp;;</li>
+        <li>à défaut (non-licenciés, licenciés FFVélo, licences loisir), un certificat médical de non-contre-indication à la pratique du cyclisme en compétition, daté de moins d'un an le jour de l'épreuve.</li>
+      </ul>
+      <p>Le justificatif se dépose uniquement en ligne, depuis l'espace participant, au plus tard deux semaines avant l'épreuve. Aucun justificatif n'est contrôlé au retrait des dossards.</p>
 
       <h2>Article 5 · Inscriptions et tarifs</h2>
-      <p>Les inscriptions se font en ligne et ouvrent le %(opens)s. Le nombre de places est limité à 400 par format.</p>
+      <p>Les inscriptions se font uniquement en ligne, sur <a href="%(reg_url)s" target="_blank" rel="noopener">njuko</a>. Elles ouvrent le %(opens)s et ferment le jeudi 2 septembre 2027 à 20h00, dans la limite de 400 dossards par format. Pas d'inscription sur place.</p>
       <ul>
         <li><strong>80 KM*</strong>&nbsp;: 39&nbsp;€</li>
         <li><strong>145 KM**</strong>&nbsp;: 49&nbsp;€</li>
       </ul>
-      %(a5)s
+      <p>Le tarif comprend un maillot vélo, dont la taille (du XS au XXL) se choisit à l'inscription.</p>
 
       <h2>Article 6 · Retrait des dossards</h2>
       <p>Le retrait des dossards se fait à la Base de Loisirs Pierre-Percée&nbsp;:</p>
@@ -665,13 +680,18 @@ def all_pages(b):
         <li>le samedi 4 septembre 2027, de 17h00 à 19h00&nbsp;;</li>
         <li>le dimanche 5 septembre 2027, à partir de 7h00.</li>
       </ul>
-      %(a6)s
+      <p>Aucun justificatif n'est demandé au retrait&nbsp;: il doit avoir été déposé en ligne (article 4).</p>
 
       <h2>Article 7 · Matériel</h2>
-      %(a7)s
+      <ul>
+        <li>Casque obligatoire pendant toute l'épreuve.</li>
+        <li>Vélo en bon état de fonctionnement.</li>
+        <li>Équipement adapté aux conditions météo.</li>
+      </ul>
+      <p>Un kit de réparation est recommandé. Les vélos à assistance électrique sont acceptés, hors classement, à condition d'être déclarés lors de l'inscription.</p>
 
       <h2>Article 8 · Circulation et sécurité</h2>
-      <p>L'épreuve se déroule sur des routes ouvertes à la circulation, avec priorités de passage.</p>
+      <p>L'épreuve se déroule sur des routes ouvertes à la circulation. Les coureurs ont la priorité aux intersections&nbsp;; sur le reste du parcours, chaque participant respecte le code de la route.</p>
       %(a8)s
 
       <h2>Article 9 · Ravitaillements</h2>
@@ -684,13 +704,15 @@ def all_pages(b):
       %(a11)s
 
       <h2>Article 12 · Annulation, remboursement et transfert</h2>
-      %(a12)s
+      <p><strong>Annulation</strong>&nbsp;: sur présentation d'un certificat médical, 50&nbsp;%% des frais d'inscription sont remboursés jusqu'à un mois avant l'épreuve. Aucun remboursement n'est possible ensuite.</p>
+      <p><strong>Transfert de dossard</strong>&nbsp;: possible depuis l'espace participant njuko jusqu'au jeudi 2 septembre 2027 à 20h00. Toute cession directe de dossard, sans passer par ce transfert, est interdite.</p>
 
       <h2>Article 13 · Environnement</h2>
       %(a13)s
 
       <h2>Article 14 · Droit à l'image et données personnelles</h2>
-      %(a14)s
+      <p>L'inscription vaut autorisation pour l'organisation d'utiliser les images (photos et vidéos) prises pendant l'événement sur lesquelles le participant peut apparaître.</p>
+      <p>Les inscriptions sont gérées sur la plateforme njuko, qui dispose de sa propre politique de confidentialité. Voir aussi les <a href="mentions-legales.html">mentions légales</a>.</p>
 
       <h2>Contact</h2>
       <p>Une question sur le règlement&nbsp;? <a href="mailto:%(mail)s">%(mail)s</a></p>
@@ -700,21 +722,16 @@ def all_pages(b):
 """ % {"opens": SITE["registration_opens"],
        "km80": R["80"]["km"], "up80": num(R["80"]["ascent"]), "km145": R["145"]["km"], "up145": num(R["145"]["ascent"]),
        "a3": pend("Reste du programme (accueil, arrivées, classements et récompenses)"),
-       "a4": pend("Âge minimum, licences acceptées, justificatif médical"),
-       "a5": pend("Plateforme d'inscription et date de clôture"),
-       "a6": pend("Pièces à présenter"),
-       "a7": pend("Matériel obligatoire (casque, éclairage, réparation), vélos acceptés"),
-       "a8": pend("Détail des priorités de passage, signaleurs, assistance médicale"),
+       "reg_url": SITE["registration_url"],
+       "a8": pend("Signaleurs et assistance médicale"),
        "a9": pend("Nombre et emplacements des ravitaillements"),
        "a10": pend("Temps limites et véhicule de fin de course"),
        "a11": pend("Responsabilité civile de l'organisation, assurance individuelle des participants"),
-       "a12": pend("Conditions d'annulation, de remboursement et de transfert de dossard"),
        "a13": pend("Engagements environnementaux et zones de déchets"),
-       "a14": pend("Droit à l'image et traitement des données des participants"),
        "mail": mail, "cta": cta_slim('Prêt à choisir votre <em class="pt">distance&nbsp;?</em>', "80 KM* ou 145 KM**&nbsp;: les deux parcours sont en ligne.",
                                      '<a class="btn btn-ghost" href="parcours.html">Voir les parcours</a>')}
     pages.append({"file": "reglement.html", "title": "Règlement · LIGHT ON BIKE Pierre-Percée**",
-                  "desc": "Règlement de LIGHT ON BIKE Pierre-Percée**, cyclosportive chronométrée du 5 septembre 2027 : parcours 80 KM* et 145 KM**, horaires, inscriptions.", "body": body})
+                  "desc": "Règlement de LIGHT ON BIKE Pierre-Percée**, cyclosportive chronométrée du 5 septembre 2027 : âge minimum, licence ou certificat médical, inscriptions, matériel, annulation et transfert de dossard.", "body": body})
 
     # ------------------------------------------------------------------ PARTENAIRES
     subj = "?subject=Partenariat%20LIGHT%20ON%20BIKE%20Pierre-Perc%C3%A9e"
@@ -844,7 +861,7 @@ def all_pages(b):
       <p>Une photo de vous sur le site que vous souhaitez voir retirée&nbsp;? <a href="mailto:%(mail)s">Écrivez-nous</a>, on s'en occupe.</p>
 
       <h2>Données personnelles</h2>
-      <p>Ce site ne comporte pas d'espace personnel. Les e-mails que vous nous envoyez servent uniquement à vous répondre. Le traitement des données liées aux inscriptions sera détaillé ici et dans le <a href="reglement.html">règlement</a> dès que la plateforme d'inscription est choisie.</p>
+      <p>Ce site ne comporte pas d'espace personnel. Les e-mails que vous nous envoyez servent uniquement à vous répondre. Les inscriptions se font sur la plateforme njuko, qui dispose de sa propre politique de confidentialité&nbsp;; voir aussi le <a href="reglement.html">règlement</a> (article 14).</p>
       <p>Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition&nbsp;: il suffit d'écrire à <a href="mailto:%(mail)s">%(mail)s</a>. Vous pouvez aussi adresser une réclamation à la <a href="https://www.cnil.fr/" target="_blank" rel="noopener">CNIL</a>.</p>
 
       <h2>Cookies et services tiers</h2>
